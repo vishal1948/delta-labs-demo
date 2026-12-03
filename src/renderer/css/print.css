@@ -1,0 +1,119 @@
+/* Printed documents: challan, invoice, statement, reports. Used by window.print() and PDF export. */
+@page { size: A4; margin: 12mm; }
+body.pdf { margin: 0; font-family: "Segoe UI", Arial, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+.doc-print { font-size: 12px; color: #000; line-height: 1.35; }
+.doc-print .head { text-align: center; border-bottom: 2px solid #000; padding-bottom: 8px; margin-bottom: 10px; }
+.doc-print .head h1 { font-size: 22px; font-weight: 800; margin: 0; }
+.doc-print .doc-title { margin-top: 6px; font-weight: 700; letter-spacing: 1px; }
+.doc-print table { width: 100%; border-collapse: collapse; }
+.doc-print th, .doc-print td { border: 1px solid #000; padding: 4px 6px; vertical-align: top; }
+.doc-print th { background: #eee; text-align: left; }
+.doc-print .r { text-align: right; }
+.doc-print .c { text-align: center; }
+.doc-print .meta { margin-bottom: 10px; }
+.doc-print .meta td { border: none; padding: 2px 0; }
+.doc-print tr { page-break-inside: avoid; }
+.doc-print .totals { width: 45%; margin-left: auto; margin-top: 8px; }
+.doc-print .totals td { padding: 3px 6px; }
+.doc-print .grand td { font-weight: 800; font-size: 14px; background: #eee; }
+.doc-print .words { margin-top: 8px; font-style: italic; }
+.doc-print .note { margin-top: 10px; font-size: 11px; white-space: pre-line; }
+.doc-print .muted { color: #555; }
+.doc-print .sign { margin-top: 50px; display: flex; justify-content: space-between; }
+.doc-print h3 { font-size: 14px; margin: 14px 0 6px; }
+.doc-print .tag { font-size: 10px; border: 1px solid #000; border-radius: 3px; padding: 0 3px; margin-left: 4px; }
+.bar { height: 10px; background: #0d6efd; border-radius: 2px; min-width: 0; }
+.doc-print .bar { background: #555; }
+.doc-print .empty-row td { text-align: center; color: #555; }
+
+/* ---------- invoice: CASH / CREDIT MEMO on the Lab / Studio letterhead (12 rows per page) ---------- */
+.doc-print.memo { font-size: 11.5px; }
+.memo-page { page-break-after: always; position: relative; }
+.memo-page:last-child { page-break-after: auto; }
+.memo-head { display: grid; grid-template-columns: 1fr 2fr 1fr; align-items: start; gap: 8px; }
+.memo-left { font-size: 12px; letter-spacing: .3px; }
+.memo-no { margin-top: 38px; font-size: 13px; }
+.memo-center { text-align: center; }
+.memo-banner { display: inline-flex; align-items: center; gap: 6px; background: #1b1b1b; color: #fff; border-radius: 12px;
+  padding: 4px 16px 4px 10px; font-family: Impact, "Arial Narrow Bold", "Arial Black", sans-serif; font-size: 36px;
+  line-height: 1.05; letter-spacing: .5px; }
+.memo-tooth { width: 30px; height: 34px; flex: none; }
+.memo-logo { max-height: 70px; max-width: 100%; }
+.memo-sub { font-family: "Arial Black", Arial, sans-serif; font-weight: 900; font-size: 24px; line-height: 1.1; margin-top: 2px; }
+.memo-addr { font-size: 13.5px; }
+.memo-email { font-size: 11px; }
+.memo-right { text-align: right; font-size: 12px; }
+.memo-person { font-weight: 800; letter-spacing: .3px; }
+.memo-cell { font-weight: 700; }
+.memo-date { margin-top: 14px; }
+.memo-right > div:last-child { margin-top: 6px; }
+.memo-to { margin: 10px 0 10px; font-size: 13px; }
+.memo-to span { display: inline-block; min-width: 70%; border-bottom: 1px solid #000; padding: 0 4px 1px; font-weight: 700; }
+
+.doc-print .memo-table { table-layout: fixed; border-collapse: separate; border-spacing: 0 4px; margin-top: -4px; }
+.doc-print .memo-table th { background: #fff; font-weight: 600; font-size: 11px; padding: 4px 2px; border-width: 1.5px 0 1.5px 1.5px; white-space: nowrap; }
+.doc-print .memo-table td { height: 11.5mm; padding: 1px 4px; vertical-align: middle; border-width: 1.5px 0 1.5px 1.5px; font-size: 11px; line-height: 1.25; }
+.doc-print .memo-table tr > :last-child { border-right-width: 1.5px; }
+.doc-print .memo-table th:nth-child(3) { font-size: 9.5px; letter-spacing: -.2px; padding: 4px 1px; }
+.memo-table th:nth-child(1) { width: 4%; }   .memo-table th:nth-child(2) { width: 8.5%; }
+.memo-table th:nth-child(3) { width: 8.5%; } .memo-table th:nth-child(4) { width: 10.5%; }
+.memo-table th:nth-child(5) { width: 22%; }  .memo-table th:nth-child(6) { width: 16%; }
+.memo-table th:nth-child(7) { width: 15%; }  .memo-table th:nth-child(8) { width: 15.5%; }
+.doc-print .memo-table td.memo-teeth { padding: 0; }
+.doc-print .memo-quad { width: 100%; height: 11.5mm; border-collapse: collapse; table-layout: fixed; }
+.doc-print .memo-quad td { border: none; height: 5.75mm; padding: 0 4px; font-size: 11px; font-weight: 700; letter-spacing: 1px;
+  line-height: 1; vertical-align: middle; }
+.doc-print .memo-quad .ur, .doc-print .memo-quad .lr { text-align: right; border-right: 1.5px solid #000; }
+.doc-print .memo-quad .ur, .doc-print .memo-quad .ul { border-bottom: 1.5px solid #000; }
+
+.doc-print .memo-foot { margin-top: 4px; border: 1.5px solid #000; }
+.doc-print .memo-foot > tbody > tr > td { border: none; padding: 0; vertical-align: middle; }
+.doc-print .memo-words { padding: 6px !important; font-size: 12px; }
+.doc-print .memo-totals { width: 34%; border-left: 1.5px solid #000 !important; }
+.doc-print .memo-totals table td { border: none; border-bottom: 1px solid #000; padding: 3px 6px; font-size: 12px; }
+.doc-print .memo-totals table td.lbl { border-right: 1px solid #000; width: 50%; }
+.doc-print .memo-totals table tr:last-child td { border-bottom: none; }
+.doc-print .memo-totals .grand td { font-size: 14px; font-weight: 800; background: #fff; }
+/* Bank details + scan-to-pay UPI QR (letterhead's own account), last page only */
+.doc-print .memo-pay { margin-top: 6px; border: 1.5px solid #000; page-break-inside: avoid; }
+.doc-print .memo-pay td { border: none; vertical-align: middle; padding: 5px 8px; }
+.doc-print .memo-pay .memo-pay-h { font-weight: 800; text-decoration: underline; margin-bottom: 3px; }
+.doc-print .memo-pay .memo-bank-text { white-space: pre-line; font-size: 12px; line-height: 1.35; }
+.doc-print .memo-pay .memo-upi { margin-top: 4px; font-size: 12px; }
+.doc-print .memo-pay .memo-pay-note { margin-top: 4px; font-size: 10.5px; color: #333; }
+.doc-print .memo-pay td.memo-qr { width: 34mm; text-align: center; border-left: 1.5px solid #000; }
+.doc-print .memo-qr svg { width: 28mm; height: 28mm; display: block; margin: 0 auto 2px; }
+.doc-print .memo-qr-cap { font-size: 11px; }
+.doc-print .memo-qr-apps { font-size: 8.5px; color: #444; }
+.memo-sign { text-align: right; margin-top: 10px; padding-right: 10px; page-break-inside: avoid; }
+.memo-sign > div:first-child { font-family: "Arial Black", Arial, sans-serif; font-size: 16px; padding-right: 60px; }
+.memo-sign-name { font-family: "Arial Black", Arial, sans-serif; font-size: 18px; font-weight: 900; }
+.memo-pageno { position: absolute; bottom: 0; left: 0; font-size: 10px; color: #555; }
+
+/* ---------- QR job slips: two per A4 page ---------- */
+.slips .slip { height: 132mm; box-sizing: border-box; padding: 4mm 2mm; border-bottom: 1px dashed #000; overflow: hidden; page-break-inside: avoid; }
+.slips .slip:nth-child(2n) { border-bottom: none; page-break-after: always; }
+.slips .slip:last-child { page-break-after: auto; }
+.slip-head { display: flex; justify-content: space-between; border-bottom: 2px solid #000; padding-bottom: 2px; margin-bottom: 6px; font-size: 13px; }
+.slip-head span { font-weight: 700; letter-spacing: 1px; }
+.slip-top { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 6px; }
+.slip-qr { width: 32mm; flex: none; text-align: center; }
+.slip-qr svg { width: 32mm; height: 32mm; display: block; }
+.slip-qr .code { font-size: 10px; font-family: Consolas, monospace; margin-top: 2px; }
+.slip-model { width: 26mm; flex: none; text-align: center; border: 2px solid #000; border-radius: 4px; padding: 3px; }
+.slip-model .no { font-size: 34px; font-weight: 800; line-height: 1.05; }
+.slip-model .lbl { font-size: 10px; }
+.slip-model .remake { font-size: 10px; font-weight: 700; background: #000; color: #fff; margin-top: 3px; padding: 1px; }
+.doc-print table.slip-info { flex: 1; width: auto; }
+.doc-print .slip-info th { width: 22mm; background: #f2f2f2; }
+.doc-print .slip-info .due { font-weight: 800; }
+.doc-print .slip-work, .doc-print .slip-steps { margin-top: 4px; }
+.doc-print .slip-steps td { height: 5.4mm; padding: 1px 6px; }
+.doc-print .slip-steps td:first-child { width: 40%; }
+
+/* stage progress strip (scan dialog) */
+.stage-track { display: flex; flex-wrap: wrap; gap: 4px; }
+.stage-track span { font-size: 11px; padding: 2px 8px; border-radius: 12px; background: #eef2f8; color: #6c757d; }
+.stage-track span.done { background: #d1e7dd; color: #0f5132; }
+.stage-track span.now { background: #0d6efd; color: #fff; font-weight: 600; }

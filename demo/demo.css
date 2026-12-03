@@ -1,0 +1,12 @@
+/* browser demo only: the bar at the top, with the app filling the rest of the window under it */
+body { height:100vh; display:flex; flex-direction:column; overflow:hidden; }
+#app, #login-screen { flex:1 1 auto; min-height:0; height:auto; }
+.demo-bar { flex:none; padding:7px 20px; display:flex; flex-wrap:wrap; align-items:center; gap:4px 14px; font-size:13.5px; color:#fff;
+  background:linear-gradient(90deg, #0b3a4a, #0e6e7e 60%, #149488); box-shadow:0 2px 8px rgba(11,58,74,.25); position:relative; z-index:5; }
+.demo-bar b { color:#ffd166; letter-spacing:.05em; }
+.demo-bar span { opacity:.92; }
+.demo-bar code { color:#fff; background:rgba(255,255,255,.15); padding:1px 5px; border-radius:4px; }
+.demo-bar a { margin-left:auto; padding:5px 16px; border-radius:999px; color:#0b3a4a; background:#ffd166; font-weight:600; text-decoration:none; white-space:nowrap; }
+.demo-bar a:hover { filter:brightness(1.05); }
+.demo-bar.err { background:#a12622; }
+@media print { body { height:auto; display:block; overflow:visible; } .demo-bar { display:none !important; } }

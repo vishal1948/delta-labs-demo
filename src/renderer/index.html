@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:">
+  <title>Delta Labs</title>
+  <link rel="icon" href="img/logo.png">
+  <link rel="stylesheet" href="../../node_modules/bootstrap/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../../node_modules/bootstrap-icons/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/print.css">
+</head>
+<body>
+
+  <!-- Login -->
+  <div id="login-screen" class="login-wrap d-none">
+    <div class="login-card wide shadow">
+      <div class="text-center mb-4">
+        <img class="brand-logo mx-auto mb-2" src="img/logo.png" alt="Delta Labs">
+        <h1 class="h4 fw-bold mb-0" id="login-lab-name">Delta Labs</h1>
+        <small class="text-muted">Dental Lab Case Register</small>
+      </div>
+      <!-- Filled by js/auth.js: user tiles, then the password step for the chosen user -->
+      <div id="login-body"></div>
+    </div>
+  </div>
+
+  <!-- App shell -->
+  <div id="app" class="d-none">
+    <aside id="sidebar">
+      <div class="sidebar-brand">
+        <img class="brand-logo sm" src="img/logo.png" alt="">
+        <span class="label">Delta Labs</span>
+      </div>
+      <nav class="nav flex-column" id="nav">
+        <!-- data-perm: permission needed to see the page (src/shared/permissions.js) -->
+        <a class="nav-link" data-page="dashboard" data-perm="dashboard.view"><i class="bi bi-speedometer2"></i><span class="label">Dashboard</span></a>
+        <a class="nav-link" data-page="cases" data-perm="cases.view"><i class="bi bi-journal-medical"></i><span class="label">Cases</span></a>
+        <a class="nav-link" data-page="production" data-perm="production.view"><i class="bi bi-kanban"></i><span class="label">Production</span></a>
+        <a class="nav-link" data-page="challans" data-perm="challans.view"><i class="bi bi-truck"></i><span class="label">Delivery Challans</span></a>
+        <a class="nav-link" data-page="invoices" data-perm="invoices.view"><i class="bi bi-receipt"></i><span class="label">Invoices</span></a>
+        <a class="nav-link" data-page="payments" data-perm="payments.view"><i class="bi bi-wallet2"></i><span class="label">Payments & Balances</span></a>
+        <a class="nav-link" data-page="remakes" data-perm="remakes.view"><i class="bi bi-arrow-repeat"></i><span class="label">Remakes & Warranty</span></a>
+        <a class="nav-link" data-page="reports" data-perm="reports.view"><i class="bi bi-bar-chart-line"></i><span class="label">Reports</span></a>
+        <a class="nav-link" data-page="worktypes" data-perm="worktypes.view"><i class="bi bi-tags"></i><span class="label">Work Types</span></a>
+        <a class="nav-link" data-page="doctors" data-perm="doctors.view"><i class="bi bi-person-vcard"></i><span class="label">Doctors</span></a>
+        <a class="nav-link" data-page="users" data-perm="users.manage"><i class="bi bi-people"></i><span class="label">Staff & Users</span></a>
+        <a class="nav-link" data-page="settings" data-perm="settings.view"><i class="bi bi-gear"></i><span class="label">Lab Settings</span></a>
+        <a class="nav-link" data-page="guide"><i class="bi bi-signpost-split"></i><span class="label">Guide</span></a>
+      </nav>
+      <div class="sidebar-foot">
+        <a class="nav-link" id="btn-switch"><i class="bi bi-people-fill"></i><span class="label">Switch user</span></a>
+        <a class="nav-link" id="btn-logout"><i class="bi bi-box-arrow-left"></i><span class="label">Logout</span></a>
+      </div>
+    </aside>
+
+    <div id="main">
+      <header class="topbar">
+        <button class="btn btn-light btn-sm" id="btn-toggle" title="Toggle menu (Ctrl+B)"><i class="bi bi-list fs-5"></i></button>
+        <div class="lab-highlight" id="top-lab-name">Delta Labs</div>
+        <div class="ms-auto d-flex align-items-center gap-3">
+          <span class="text-muted small" id="top-date"></span>
+          <button type="button" class="user-chip" id="top-user" title="Switch user"></button>
+        </div>
+      </header>
+      <div id="control-banner"></div>
+      <section id="page" class="p-4"></section>
+    </div>
+  </div>
+
+  <div id="modal-root"></div>
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" id="toasts"></div>
+  <div id="print-area"></div>
+
+  <script src="../../node_modules/jquery/dist/jquery.min.js"></script>
+  <script src="../../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
